@@ -59,19 +59,19 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 <form name="contact" noValidate="{{ yes }}" onSubmit="{{ submit }}" style="padding: 32px 36px 36px; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-wrap: wrap; gap: 22px">
 <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Name
-<input type="text" name="name" autoComplete="name" value="{{ name }}" onChange="{{ setName }}" aria-invalid="{{ nameBad }}" style="font: inherit; font-weight: 400; font-size: 16px; padding: 12px; border: 1.5px solid #000; border-radius: 0; background: #fff; min-height: 48px; box-sizing: border-box"></label>
+<input type="text" name="name" autoComplete="name" value="{{ name }}" onChange="{{ setName }}" aria-invalid="{{ nameBad }}" style="font: inherit; font-weight: 400; font-size: 16px; padding: 12px; border: 1.5px solid {{ nameLine }}; transition: border-color 0.2s; border-radius: 0; background: #fff; min-height: 48px; box-sizing: border-box"></label>
+<sc-if value="{{ showErrName }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: -12px 0 0; font-size: 14px; font-weight: 600; color: #c8102e">✕ Add your name so we know who to reply to.</p></sc-if>
 <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Email
-<input type="email" name="email" autoComplete="email" value="{{ email }}" onChange="{{ setEmail }}" aria-invalid="{{ emailBad }}" style="font: inherit; font-weight: 400; font-size: 16px; padding: 12px; border: 1.5px solid #000; border-radius: 0; background: #fff; min-height: 48px; box-sizing: border-box"></label>
+<input type="email" name="email" autoComplete="email" value="{{ email }}" onChange="{{ setEmail }}" aria-invalid="{{ emailBad }}" style="font: inherit; font-weight: 400; font-size: 16px; padding: 12px; border: 1.5px solid {{ emailLine }}; transition: border-color 0.2s; border-radius: 0; background: #fff; min-height: 48px; box-sizing: border-box"></label>
 </div>
-<sc-if value="{{ showErrName }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: -12px 0 0; font-size: 14px; font-weight: 600">✕ Add your name so we know who to reply to.</p></sc-if>
-<sc-if value="{{ showErrEmail }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: -12px 0 0; font-size: 14px; font-weight: 600">✕ That email doesn’t look complete. Check for an @ and a domain.</p></sc-if>
+<sc-if value="{{ showErrEmail }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: -12px 0 0; font-size: 14px; font-weight: 600; color: #c8102e">✕ That email doesn’t look complete. Check for an @ and a domain.</p></sc-if>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Message
-<textarea name="message" rows="6" value="{{ message }}" onChange="{{ setMessage }}" aria-invalid="{{ messageBad }}" style="font: inherit; font-weight: 400; font-size: 16px; padding: 12px; border: 1.5px solid #000; border-radius: 0; background: #fff; resize: vertical; box-sizing: border-box"></textarea></label>
-<sc-if value="{{ showErrMessage }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: -12px 0 0; font-size: 14px; font-weight: 600">✕ Tell us a little about what you need.</p></sc-if>
+<textarea name="message" rows="6" value="{{ message }}" onChange="{{ setMessage }}" aria-invalid="{{ messageBad }}" style="font: inherit; font-weight: 400; font-size: 16px; padding: 12px; border: 1.5px solid {{ messageLine }}; transition: border-color 0.2s; border-radius: 0; background: #fff; resize: vertical; box-sizing: border-box"></textarea></label>
+<sc-if value="{{ showErrMessage }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: -12px 0 0; font-size: 14px; font-weight: 600; color: #c8102e">✕ Tell us a little about what you need.</p></sc-if>
 <div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label>Leave this empty<input type="text" name="website" tabIndex="-1" autoComplete="off"></label></div>
-<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.5"><input type="checkbox" name="consent" checked="{{ consent }}" onChange="{{ toggleConsent }}" aria-invalid="{{ consentBad }}" style="width: 22px; height: 22px; margin: 0; flex: none; accent-color: #000"><span>I agree that Curator may use my name and email to reply to this message, as described in the <a href="legal.html#privacy">privacy policy</a>. We keep messages for 12 months, then delete them.</span></label>
-<sc-if value="{{ showErrConsent }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: -12px 0 0; font-size: 14px; font-weight: 600">✕ Tick the box so we’re allowed to reply.</p></sc-if>
-<sc-if value="{{ failed }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; padding: 12px 14px; border: 1.5px dashed #000; font-size: 14px; line-height: 1.5">Something went wrong and your message didn’t send. Nothing was lost: try again, or email <a href="mailto:jess@curator.co.za">jess@curator.co.za</a></p></sc-if>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.5"><input type="checkbox" name="consent" checked="{{ consent }}" onChange="{{ toggleConsent }}" aria-invalid="{{ consentBad }}" style="width: 22px; height: 22px; margin: 0; flex: none; accent-color: #000; outline: {{ consentRing }}; outline-offset: 2px"><span>I agree that Curator may use my name and email to reply to this message, as described in the <a href="legal.html#privacy">privacy policy</a>. We keep messages for 12 months, then delete them.</span></label>
+<sc-if value="{{ showErrConsent }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: -12px 0 0; font-size: 14px; font-weight: 600; color: #c8102e">✕ Tick the box so we’re allowed to reply.</p></sc-if>
+<sc-if value="{{ failed }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; padding: 12px 14px; border: 1.5px solid #c8102e; color: #c8102e; font-size: 14px; line-height: 1.5">Something went wrong and your message didn’t send. Nothing was lost: try again, or email <a href="mailto:jess@curator.co.za" style="color: #c8102e">jess@curator.co.za</a></p></sc-if>
 <div class="cu-form-actions" style="display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 16px; margin-top: 6px">
 <x-import component-from-global-scope="Curator.Button" variant="secondary" type="button" full-width="{{ yes }}" on-click="{{ reset }}" disabled="{{ sending }}" style="flex: 1 1 180px">Clear</x-import>
 <x-import component-from-global-scope="Curator.Button" variant="primary" type="submit" full-width="{{ yes }}" disabled="{{ sending }}" style="flex: 1 1 180px">{{ submitLabel }}</x-import>
@@ -89,7 +89,6 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 </footer>
 </div>
 </x-dc>
-<form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden><input type="hidden" name="form-name" value="contact"><input name="bot-field"><input name="name"><input name="email"><textarea name="message"></textarea><input name="consent"></form>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
 class Component extends DCLogic {
   constructor(...a) {
@@ -125,7 +124,7 @@ class Component extends DCLogic {
       setMessage: (e) => this.setState({ message: e.target.value }),
       toggleConsent: () => this.setState({ consent: !s.consent }),
       nameBad: t && nameBad, emailBad: t && emailBad, messageBad: t && messageBad, consentBad: t && consentBad,
-      showErrName: t && nameBad, showErrEmail: t && emailBad, showErrMessage: t && messageBad, showErrConsent: t && consentBad,
+      showErrName: t && nameBad, nameLine: t && nameBad ? '#c8102e' : '#000', emailLine: t && emailBad ? '#c8102e' : '#000', messageLine: t && messageBad ? '#c8102e' : '#000', consentRing: t && consentBad ? '2px solid #c8102e' : 'none', showErrEmail: t && emailBad, showErrMessage: t && messageBad, showErrConsent: t && consentBad,
       sending: s.status === 'sending',
       failed: s.status === 'error',
       sent: s.status === 'sent',
@@ -135,8 +134,7 @@ class Component extends DCLogic {
         if (e && e.preventDefault) e.preventDefault();
         if (nameBad || emailBad || messageBad || consentBad) { this.setState({ tried: true }); return; }
         this.setState({ tried: true, status: 'sending' });
-        const body = new URLSearchParams({ 'form-name': 'contact', name: s.name || '', email: s.email || '', message: s.message || '', consent: s.consent ? 'yes' : 'no' });
-        fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
+        fetch('https://submit-form.com/YOUR_FORM_ID', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: s.name || '', email: s.email || '', message: s.message || '', consent: s.consent ? 'yes' : 'no' }) })
           .then((r) => this.setState({ status: r.ok ? 'sent' : 'error' }))
           .catch(() => this.setState({ status: 'error' }));
       },
