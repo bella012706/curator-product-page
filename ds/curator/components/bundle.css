@@ -1,0 +1,28 @@
+/* Curator components. Hover motion: --cu-ease and the durations below. */
+:root { --cu-ease: cubic-bezier(.33, .9, .4, 1); --cu-swatch-turn: 7deg; --cu-swatch-in: 520ms; --cu-swatch-out: 820ms; }
+body { margin: 0; font-family: var(--font-sans); background: var(--paper); color: var(--ink); }
+.cu-row { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: center; padding: var(--space-6); }
+.cu-stack { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); max-width: 495px; }
+
+.cu-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 59px; padding: 0 var(--space-8); min-width: 160px;
+  border: 0; background: none; color: var(--ink); font: inherit; font-size: 20px; line-height: 24px; font-weight: 400; cursor: pointer; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.cu-btn-full { display: flex; width: 100%; }
+.cu-btn-shape { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: -1; pointer-events: none; }
+.cu-btn-primary { color: var(--paper); }
+.cu-btn-primary .cu-btn-shape rect { fill: var(--ink); }
+.cu-btn-secondary .cu-btn-shape rect { fill: var(--paper); stroke: var(--ink); stroke-width: 1px; width: calc(100% - 1px); height: calc(100% - 1px); }
+.cu-btn-label { position: relative; display: inline-block; }
+.cu-btn-tertiary { min-height: 0; min-width: 0; padding: 0 0 var(--space-2); }
+.cu-btn-line { position: absolute; left: 0; right: 0; bottom: calc(-1 * var(--space-2) + 1px); width: 100%; height: 7px; overflow: visible; pointer-events: none; }
+.cu-btn-line line { stroke: var(--ink); stroke-width: 1px; }
+.cu-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
+.cu-btn-tertiary:focus-visible { outline-offset: 4px; }
+.cu-btn:disabled { cursor: default; opacity: .4; }
+
+.cu-swatch { margin: 0; display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+.cu-swatch-disc { display: block; transform: rotate(0deg); transition: transform var(--cu-swatch-out) var(--cu-ease); }
+.cu-swatch:hover .cu-swatch-disc { transform: rotate(var(--cu-swatch-turn)); transition-duration: var(--cu-swatch-in); }
+.cu-swatch figcaption { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 13px; line-height: 18px; }
+.cu-swatch-name { font-weight: 600; }
+.cu-swatch-value { color: var(--ink-muted); font-size: 12px; line-height: 16px; letter-spacing: .02em; }
+@media (prefers-reduced-motion: reduce) { .cu-swatch:hover .cu-swatch-disc { transform: none; } }
